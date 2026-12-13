@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Tide — one evening at Gullmere Pier</title>
+<meta name="description" content="A complete fishing game: cast from the pier, read the surge, sell the day at the stall before the lanterns win.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="hud">
+    <div class="hud-brand">
+      <span class="hud-title">Lantern Tide</span>
+      <span class="hud-clock"><b id="clock">17:00</b> · <span id="phase">Golden hour</span></span>
+      <div class="day-track"><div id="day-fill"></div></div>
+    </div>
+    <div class="hud-stat">
+      <span class="hud-label">Coins</span>
+      <b id="coins">40</b>
+    </div>
+    <div class="hud-goal">
+      <span class="hud-label">Day's worth · goal <b id="earned">0 / 680</b></span>
+      <div class="goal-track"><div id="goal-fill"></div></div>
+    </div>
+    <div class="hud-stat">
+      <span class="hud-label">Caught</span>
+      <b id="caught">0</b>
+    </div>
+    <nav class="hud-buttons">
+      <button class="chip" data-action="open-log">Log (L)</button>
+      <button class="chip" data-action="open-shop">Stall (B)</button>
+      <button class="chip" data-action="open-help">Help (H)</button>
+      <button class="chip" id="sound-btn" data-action="toggle-sound">Sound: on</button>
+    </nav>
+  </header>
+
+  <section id="water-wrap">
+    <canvas id="scene" width="1280" height="720"></canvas>
+    <aside id="panel" class="hidden"></aside>
+    <div id="overlay"></div>
+  </section>
+
+  <footer id="controls">
+    <div class="control-group">
+      <span class="control-label">Spot</span>
+      <span id="spots"></span>
+    </div>
+    <div class="control-group">
+      <span class="control-label">Bait</span>
+      <span id="baits"></span>
+    </div>
+    <p class="hint">Hold <b>SPACE</b>/mouse to cast · press on <b>!</b> to hook ·
+      hold to reel calm water, ease off in a <b>SURGE</b> · lean <b>A/D</b> ·
+      <b>X</b> reel in · <b>R</b> new evening</p>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
